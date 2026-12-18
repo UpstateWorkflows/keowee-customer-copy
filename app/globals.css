@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Keowee Market & Creamery design system.
+   Source of truth: the black logo (#151515 canvas, white ink, flared serif + wide tracked sans)
+   and the storefront (cedar timber, stacked stone, cream board-and-batten). */
+
+@theme inline {
+  --color-ink: #151515;        /* logo black */
+  --color-ink-2: #1f1f1e;      /* raised black surface */
+  --color-ink-3: #2b2a28;
+  --color-paper: #ffffff;
+  --color-cream: #f2ede3;      /* board-and-batten cream */
+  --color-cream-2: #e7dfd0;
+  --color-stone: #8f8a80;      /* muted text on black */
+  --color-stone-ink: #5c574f;  /* muted text on cream */
+  --color-cedar: #9a6a43;      /* porch timber, the one accent */
+  --color-cedar-light: #c8936a;
+  --color-cedar-ink: #83593a;  /* cedar for small text on cream (5.2:1; plain cedar is 3.98:1) */
+  --color-hairline: rgba(255, 255, 255, 0.14);
+  --color-hairline-ink: rgba(21, 21, 21, 0.16);
+
+  /* shadcn token names used by the 21st.dev primitives, mapped to the brand */
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-paper);
+  --color-muted: var(--color-ink-3);
+  --color-muted-foreground: var(--color-stone);
+  --color-border: var(--color-hairline);
+
+  --font-display: var(--font-gloock), "Times New Roman", serif;
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-display);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-accordion-down: accordion-down 260ms var(--ease-out-soft);
+  --animate-accordion-up: accordion-up 200ms var(--ease-out-soft);
+}
+
+@keyframes accordion-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+
+html { background: var(--color-ink); color-scheme: dark; }
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-paper); color: var(--color-ink); }
+
+/* ---------- Type scale (one language for every page) ---------- */
+.t-hero    { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.01em; }
+.t-display { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -0.005em; }
+.t-section { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.06; }
+.t-title   { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15; }
+.t-body    { font-size: 1rem; line-height: 1.7; }
+.t-lede    { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.7; }
+.t-meta    { font-size: 0.82rem; line-height: 1.5; letter-spacing: 0.02em; }
+/* Wide tracked caps: the "MARKET & CREAMERY" voice from the logo */
+.t-eyebrow { font-family: var(--font-sans); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.4; }
+.t-label   { font-family: var(--font-sans); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; }
+
+/* The logo's flanking-rule lockup: ——— LABEL ——— */
+.rule-label { display: flex; align-items: center; gap: 1.1rem; }
+.rule-label::before, .rule-label::after { content: ""; height: 1.5px; background: currentColor; flex: 1 1 0; max-width: 4.5rem; opacity: 0.9; }
+.rule-label.left::before { display: none; }
+.rule-label.left::after { max-width: 3rem; }
+
+/* ---------- Buttons: square, like the sign ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px; padding: 0.85rem 1.6rem;
+  font-family: var(--font-sans); font-weight: 500; font-size: 0.76rem; letter-spacing: 0.24em; text-transform: uppercase;
+  border: 1.5px solid transparent; border-radius: 0;
+  transition: background-color 200ms var(--ease-out-soft), color 200ms var(--ease-out-soft), border-color 200ms var(--ease-out-soft);
+  cursor: pointer; white-space: nowrap;
+}
+.btn-light   { background: var(--color-paper); color: var(--color-ink); }
+.btn-light:hover { background: var(--color-cream); }
+.btn-ghost   { background: transparent; color: var(--color-paper); border-color: rgba(255,255,255,0.7); }
+.btn-ghost:hover { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
+.btn-ink     { background: var(--color-ink); color: var(--color-paper); }
+.btn-ink:hover { background: var(--color-ink-3); }
+.btn-ghost-ink { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.btn-ghost-ink:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.link-underline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--color-cedar-light); transition: text-decoration-color 200ms; }
+.link-underline:hover, .group:hover .link-underline { text-decoration-color: currentColor; }
+
+/* Header nav: calm hover, no motion. Brighten + a thin underline; the current page keeps it. */
+.nav-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.55em; text-decoration-color: transparent; transition: opacity 200ms, text-decoration-color 200ms; }
+.nav-link:hover, .nav-link:focus-visible, .nav-link[aria-current="page"] { opacity: 1; text-decoration-color: currentColor; }
+
+/* Cream sections invert the palette */
+.on-cream { background: var(--color-cream); color: var(--color-ink); }
+.on-cream .muted { color: var(--color-stone-ink); }
+.muted { color: var(--color-stone); }
+
+/* Photo scrim for text over imagery */
+.scrim-bottom { background: linear-gradient(to top, rgba(21,21,21,0.88) 0%, rgba(21,21,21,0.35) 45%, rgba(21,21,21,0) 75%); }
+.scrim-hero { background: linear-gradient(to bottom, rgba(21,21,21,0.55) 0%, rgba(21,21,21,0.05) 30%, rgba(21,21,21,0.15) 60%, rgba(21,21,21,0.85) 100%); }
+
+/* ---------- Forms ---------- */
+.field { display: grid; gap: 0.45rem; }
+.field label { font-weight: 500; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.input {
+  width: 100%; min-height: 48px; padding: 0.75rem 0.9rem;
+  font-size: 16px; /* iOS: no zoom on focus */
+  font-family: var(--font-sans);
+  background: transparent; color: inherit;
+  border: 1.5px solid var(--color-hairline-ink); border-radius: 0;
+  transition: border-color 160ms;
+}
+.input:focus { outline: none; border-color: currentColor; }
+.on-dark .input { border-color: var(--color-hairline); }
+textarea.input { min-height: 132px; resize: vertical; }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
+
+/* ---------- Accessibility floor ---------- */
+/* Tailwind v4 resets buttons to the default arrow; everything clickable gets the hand. */
+button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-cedar-light); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; top: 0.5rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; }
+
+/* ---------- Motion ---------- */
+/* Above the fold: CSS-only entrances so nothing waits on hydration. */
+@keyframes enter-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes enter-fade { from { opacity: 0; } to { opacity: 1; } }
+.enter-rise { animation: enter-rise 700ms var(--ease-out-soft) both; }
+.enter-fade { animation: enter-fade 800ms var(--ease-out-soft) both; }
+.d-1 { animation-delay: 80ms; } .d-2 { animation-delay: 170ms; } .d-3 { animation-delay: 260ms; } .d-4 { animation-delay: 350ms; }
+
+/* Below the fold: components/ui/scroll-reveal only, a short quiet fade (12px, 0.45s). No word-mask headlines,
+   parallax photos or hover zooms: keep motion calm and professional. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ---------- Legal pages (/privacy) ---------- */
+.legal { font-size: 1.02rem; line-height: 1.75; }
+.legal h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin-top: 2.6rem; }
+.legal p, .legal ul { margin-top: 0.9rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li + li { margin-top: 0.5rem; }
+.legal a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-cedar); }
+/* Inputs on the black canvas:.input is unlayered, so this variant must be too. */
+.input-dark { border-color: rgba(255, 255, 255, 0.4); color: var(--color-paper); }
+.input-dark::placeholder { color: rgba(255, 255, 255, 0.55); }
+.input-dark:focus { border-color: var(--color-paper); }
+
+/* Hide the iOS play button that appears over the hero poster when autoplay is blocked (Low Power Mode).
+   The hero starts on the visitor's first tap instead (components/HeroVideo.tsx). */
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls { display: none !important; }
